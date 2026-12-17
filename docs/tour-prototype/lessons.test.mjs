@@ -14,7 +14,11 @@ test('the first-run path is ordered and every page has usable content', () => {
       assert.ok(lesson[field]?.trim(), `${lesson.id}: ${field} is empty`);
     }
     const here = path.dirname(fileURLToPath(import.meta.url));
-    assert.ok(existsSync(path.resolve(here, lesson.link.split('#')[0])), `${lesson.id}: source link is missing`);
+    if (lesson.link.startsWith('http')) {
+      assert.ok(lesson.link.startsWith('https://privateerproj.com/'), `${lesson.id}: unexpected source host`);
+    } else {
+      assert.ok(existsSync(path.resolve(here, lesson.link.split('#')[0])), `${lesson.id}: source link is missing`);
+    }
   }
 });
 
