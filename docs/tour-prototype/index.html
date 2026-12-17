@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1524">
+  <title>Tour of Privateer - First-run prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Tour navigation">
+      <a class="brand" href="#check"><span class="brand-mark" aria-hidden="true">P</span><span>Tour of Privateer<small>First-run prototype</small></span></a>
+      <p class="eyebrow">RUN PLUGINS</p>
+      <nav id="lesson-nav" aria-label="Lessons"></nav>
+      <div class="side-note">Five small steps, from first command to result file. Commands run in your own terminal.</div>
+    </aside>
+    <main id="content" tabindex="-1">
+      <div class="topline"><span id="step-label"></span><span id="progress-label"></span></div>
+      <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+      <p class="eyebrow" id="chapter"></p>
+      <h1 id="title"></h1>
+      <p class="lead" id="goal"></p>
+      <section class="lesson-card" aria-labelledby="why-heading">
+        <h2 id="why-heading">The idea</h2>
+        <p id="explanation"></p>
+      </section>
+      <section class="terminal-card" aria-labelledby="try-heading">
+        <div class="terminal-top"><h2 id="try-heading">Try it locally</h2><button id="copy-command" type="button">Copy command</button></div>
+        <pre><code id="command"></code></pre>
+      </section>
+      <section class="lesson-card" aria-labelledby="expect-heading">
+        <h2 id="expect-heading">What to look for</h2>
+        <p id="expect"></p>
+      </section>
+      <p class="source">Read the source: <a id="source-link"></a></p>
+      <div class="controls"><button id="previous" type="button">Previous</button><button id="next" type="button">Next lesson <span aria-hidden="true">→</span></button></div>
+      <p class="footnote">Design experiment on a personal fork. No browser execution, login, telemetry, or token collection.</p>
+    </main>
+  </div>
+</body>
+</html>

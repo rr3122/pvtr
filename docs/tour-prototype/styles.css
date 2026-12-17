@@ -1,0 +1,40 @@
+:root { color-scheme: dark; font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #08111e; color: #e8eef7; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { font: inherit; }
+a { color: #89d8df; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffca80; outline-offset: 3px; }
+.shell { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); min-height: 100vh; }
+.sidebar { background: #0d1b2c; border-right: 1px solid #263b50; padding: 30px 24px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; font-weight: 750; font-size: 17px; line-height: 1.2; }
+.brand small { display: block; margin-top: 5px; color: #a9bccc; font-size: 12px; font-weight: 500; }
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: #68d0cd; color: #08232d; font-size: 22px; }
+.eyebrow { margin: 42px 0 14px; color: #76d3ce; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+#lesson-nav { display: grid; gap: 7px; }
+#lesson-nav a { padding: 11px 13px; border-radius: 8px; color: #b4c6d6; text-decoration: none; font-size: 14px; }
+#lesson-nav a:hover { background: #1b3145; color: white; }
+#lesson-nav a[aria-current="step"] { background: #173d49; color: #e8ffff; font-weight: 700; box-shadow: inset 3px 0 #78dfd8; }
+.side-note { margin-top: auto; border-top: 1px solid #263b50; padding-top: 20px; color: #91a7bb; font-size: 13px; }
+main { width: min(100%, 880px); padding: 36px clamp(24px, 6vw, 90px) 44px; outline: none; }
+.topline { display: flex; justify-content: space-between; color: #a5bbce; font-size: 12px; font-weight: 800; letter-spacing: .11em; }
+.progress-track { height: 5px; margin-top: 14px; border-radius: 8px; background: #24384a; overflow: hidden; }
+#progress-fill { display: block; height: 100%; background: #78dfd8; transition: width .2s; }
+main .eyebrow { margin-top: 52px; }
+h1 { margin: 0 0 12px; font-size: clamp(38px, 5vw, 62px); line-height: 1.08; letter-spacing: -.04em; }
+.lead { max-width: 650px; margin: 0 0 31px; color: #b3c7d8; font-size: 19px; }
+.lesson-card, .terminal-card { margin: 19px 0; padding: 23px 26px; border: 1px solid #2a4355; border-radius: 15px; background: #0f2030; }
+.lesson-card h2, .terminal-card h2 { margin: 0 0 9px; font-size: 15px; color: #d8f4f2; }
+.lesson-card p { margin: 0; color: #c1d1df; }
+.terminal-card { padding: 0; overflow: hidden; background: #091725; }
+.terminal-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 13px 22px; border-bottom: 1px solid #2a4355; }
+.terminal-top h2 { margin: 0; }
+button { cursor: pointer; border: 1px solid #426276; border-radius: 8px; color: #e8f3f5; background: #183147; padding: 9px 14px; }
+button:hover:not(:disabled) { background: #23445d; }
+button:disabled { opacity: .45; cursor: default; }
+pre { margin: 0; padding: 25px 22px; overflow-x: auto; color: #a5f1d1; font-size: 14px; line-height: 1.8; }
+.source { margin-top: 24px; color: #9bb0c3; font-size: 14px; }
+.controls { display: flex; justify-content: space-between; gap: 15px; margin-top: 37px; }
+#next { background: #69d3cd; border-color: #69d3cd; color: #062b31; font-weight: 800; }
+#next:hover:not(:disabled) { background: #9ce9e2; }
+.footnote { margin-top: 42px; color: #7e96aa; font-size: 12px; }
+@media (max-width: 760px) { .shell { display: block; } .sidebar { border-right: 0; border-bottom: 1px solid #263b50; padding: 18px; } .sidebar .eyebrow, .side-note { display: none; } #lesson-nav { display: flex; overflow-x: auto; margin-top: 18px; } #lesson-nav a { white-space: nowrap; } main { padding: 24px 18px 36px; } main .eyebrow { margin-top: 35px; } }
