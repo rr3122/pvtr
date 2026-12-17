@@ -21,6 +21,7 @@ function render() {
   byId('previous').disabled = current === 0;
   byId('next').disabled = current === lessons.length - 1;
   byId('next').innerHTML = current === lessons.length - 1 ? 'Tour complete' : 'Next lesson <span aria-hidden="true">→</span>';
+  byId('copy-command').textContent = 'Copy command';
   navigation.replaceChildren(...lessons.map((item, index) => {
     const anchor = document.createElement('a');
     anchor.href = `#${item.id}`;
@@ -36,12 +37,13 @@ byId('next').addEventListener('click', () => {
   if (current < lessons.length - 1) location.hash = lessons[current + 1].id;
 });
 byId('copy-command').addEventListener('click', async (event) => {
+  const button = event.currentTarget;
   try {
     await navigator.clipboard.writeText(lessons[current].command);
-    event.currentTarget.textContent = 'Copied';
-    setTimeout(() => { event.currentTarget.textContent = 'Copy command'; }, 1800);
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = 'Copy command'; }, 1800);
   } catch {
-    event.currentTarget.textContent = 'Select the text to copy';
+    button.textContent = 'Select the text to copy';
   }
 });
 window.addEventListener('hashchange', () => {

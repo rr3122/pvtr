@@ -25,7 +25,9 @@ test('the first-run path is ordered and every page has usable content', () => {
 test('the guided commands follow the documented CLI flow', () => {
   assert.match(lessons[1].command, /pvtr list --installable/);
   assert.match(lessons[2].command, /pvtr install openssf\/github-repo/);
-  assert.match(lessons[3].command, /pvtr config validate/);
+  assert.match(lessons[3].command, /--applicability 'Maturity Level 1'/);
+  assert.match(lessons[3].expect, /pvtr config validate/);
+  assert.match(lessons[3].expect, /vars: \{\}/);
   assert.match(lessons[4].command, /pvtr run -l info/);
   assert.ok(lessons.find(({ id }) => id === 'configure').explanation.includes('never commit it'));
 });
